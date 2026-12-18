@@ -76,14 +76,17 @@ public class CharacterController {
         refreshList();
     }
 
-    private void onNameChanged(String newText) {
-        String text = newText == null ? "" : newText;
+   private void onNameChanged(String newText) {
+    String text = newText == null ? "" : newText;
 
-        nameCounter.setText(text.length() + "/20");
-        saveButton.setDisable(text.trim().isEmpty());
+    nameCounter.setText(text.length() + "/20");
 
-        clearMessage();
-    }
+    saveButton.setDisable(
+            text.trim().isEmpty() || text.length() > 20
+    );
+
+    clearMessage();
+}
 
     @FXML
     private void handleNameKey(KeyEvent event) {
