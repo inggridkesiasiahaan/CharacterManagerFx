@@ -322,23 +322,28 @@ public class CharacterController {
                         + "-fx-padding: 8 12;");
 
         // Event: Mouse masuk ke kartu (Hover)
-        card.setOnMouseEntered(event -> {
-            if (card != selectedCard) {
-                card.setStyle(
-                        "-fx-background-color: #b2bec3;"
-                                + "-fx-background-radius: 6;"
-                                + "-fx-padding: 8 12;");
-            }
+       card.setOnMouseEntered(event -> {
+    if (card != selectedCard) {
+        card.setStyle(
+                "-fx-background-color: #a29bfe;"
+                        + "-fx-text-fill: white;"
+                        + "-fx-background-radius: 6;"
+                        + "-fx-padding: 8 12;"
+                        + "-fx-cursor: hand;");
+    }
+
         });
 
         // Event: Mouse keluar dari kartu
-        card.setOnMouseExited(event -> {
-            if (card != selectedCard) {
-                card.setStyle(
-                        "-fx-background-color: #dfe6e9;"
-                                + "-fx-background-radius: 6;"
-                                + "-fx-padding: 8 12;");
-            }
+card.setOnMouseExited(event -> {
+    if (card != selectedCard) {
+        card.setStyle(
+                "-fx-background-color: #dfe6e9;"
+                        + "-fx-text-fill: black;"
+                        + "-fx-background-radius: 6;"
+                        + "-fx-padding: 8 12;"
+                        + "-fx-cursor: hand;");
+    }
         });
 
         // Event: Klik satu kali atau dua kali
