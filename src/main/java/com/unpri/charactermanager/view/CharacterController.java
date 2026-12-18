@@ -171,12 +171,21 @@ public class CharacterController {
         nameField.requestFocus();
     }
 
+    
     @FXML
-    private void handleFilter() {
-        if (manager != null) {
-            refreshList();
+private void handleFilter() {
+    if (manager != null) {
+        refreshList();
+
+        String selectedRole = filterCombo.getValue();
+
+        if (selectedRole == null || ALL_ROLES.equals(selectedRole)) {
+            statusLabel.setText("Menampilkan semua karakter");
+        } else {
+            statusLabel.setText("Filter aktif: " + selectedRole);
         }
     }
+}
 
     @FXML
     private void handleDelete() {
