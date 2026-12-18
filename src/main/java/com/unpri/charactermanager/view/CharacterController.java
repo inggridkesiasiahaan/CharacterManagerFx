@@ -1,3 +1,4 @@
+
 package com.unpri.charactermanager.view;
 
 import com.unpri.charactermanager.model.Character;
@@ -53,9 +54,11 @@ public class CharacterController {
 
         filterCombo.getItems().clear();
         filterCombo.getItems().add(ALL_ROLES);
+
         for (CharacterType type : CharacterType.values()) {
             filterCombo.getItems().add(type.name());
         }
+
         filterCombo.getSelectionModel().selectFirst();
 
         saveButton.setDisable(true);
@@ -75,8 +78,10 @@ public class CharacterController {
 
     private void onNameChanged(String newText) {
         String text = newText == null ? "" : newText;
+
         nameCounter.setText(text.length() + "/20");
         saveButton.setDisable(text.trim().isEmpty());
+
         clearMessage();
     }
 
@@ -96,7 +101,9 @@ public class CharacterController {
         String name = nameField.getText() == null
                 ? ""
                 : nameField.getText().trim();
+
         String nameProblem = validateName(name);
+
         if (nameProblem != null) {
             showError(nameProblem, nameField);
             nameField.requestFocus();
@@ -109,13 +116,17 @@ public class CharacterController {
         }
 
         int level;
+
         try {
             levelSpinner.commitValue();
+
             String rawLevel = levelSpinner.isEditable()
                     && levelSpinner.getEditor() != null
                     ? levelSpinner.getEditor().getText().trim()
                     : String.valueOf(levelSpinner.getValue());
+
             level = Integer.parseInt(rawLevel);
+
         } catch (NumberFormatException ex) {
             showError("Level harus berupa angka", levelSpinner);
             levelSpinner.requestFocus();
@@ -123,6 +134,7 @@ public class CharacterController {
         }
 
         CharacterType role = typeCombo.getValue();
+
         if (role == null) {
             showError("Role wajib dipilih", typeCombo);
             typeCombo.requestFocus();
@@ -132,10 +144,12 @@ public class CharacterController {
         try {
             Character created = new Character(name, role, level);
             manager.addCharacter(created);
+
         } catch (IllegalArgumentException ex) {
             String message = ex.getMessage() == null || ex.getMessage().isBlank()
                     ? "Data karakter tidak valid"
                     : ex.getMessage();
+
             showError(message, levelSpinner);
             levelSpinner.requestFocus();
             return;
@@ -144,6 +158,7 @@ public class CharacterController {
         resetForm();
         showSuccess("Tersimpan: " + name);
         nameField.requestFocus();
+
         refreshList();
     }
 
@@ -169,64 +184,85 @@ public class CharacterController {
         Alert confirmation = new Alert(Alert.AlertType.CONFIRMATION);
         confirmation.setTitle("Konfirmasi Hapus");
         confirmation.setHeaderText("Hapus karakter?");
+
         confirmation.setContentText(
                 "Apakah kamu yakin ingin menghapus "
                         + selectedCharacter.getName() + "?");
 
-        ButtonType result = confirmation.showAndWait().orElse(ButtonType.CANCEL);
+        ButtonType result = confirmation.showAndWait()
+                .orElse(ButtonType.CANCEL);
+
         if (result != ButtonType.OK) {
             return;
         }
 
         String deletedName = selectedCharacter.getName();
+
         manager.removeCharacter(deletedName);
+
         selectedCard = null;
         selectedCharacter = null;
+
         deleteButton.setDisable(true);
+
         refreshList();
-        statusLabel.setText("Karakter " + deletedName + " berhasil dihapus.");
+
+        statusLabel.setText(
+                "Karakter " + deletedName + " berhasil dihapus.");
     }
 
     private String validateName(String name) {
         if (name.isEmpty()) {
             return "Nama wajib diisi";
         }
+
         if (name.length() < 3 || name.length() > 20) {
             return "Nama harus 3-20 karakter";
         }
+
         if (!name.matches("[A-Za-z ]+")) {
             return "Nama hanya huruf dan spasi";
         }
+
         if (manager != null && manager.isNameTaken(name)) {
             return "Nama sudah dipakai";
         }
+
         return null;
     }
 
     private List<Character> visibleCharacters() {
         String choice = filterCombo.getValue();
+
         if (choice == null || ALL_ROLES.equals(choice)) {
             return manager.getAllCharacters();
         }
+
         return manager.findByType(CharacterType.valueOf(choice));
     }
 
     private void refreshList() {
         cardsBox.getChildren().clear();
+
         selectedCard = null;
         selectedCharacter = null;
+
         deleteButton.setDisable(true);
 
         if (manager == null) {
-            cardsBox.getChildren().add(createEmptyLabel("Belum ada karakter tersimpan"));
+            cardsBox.getChildren().add(
+                    createEmptyLabel("Belum ada karakter tersimpan"));
+
             setSummaryText(0, "Menunggu Model");
             return;
         }
 
         List<Character> characters = visibleCharacters();
+
         if (characters.isEmpty()) {
             cardsBox.getChildren().add(
                     createEmptyLabel("Tidak ada karakter pada filter ini"));
+
         } else {
             for (Character character : characters) {
                 cardsBox.getChildren().add(createCard(character));
@@ -234,25 +270,33 @@ public class CharacterController {
         }
 
         int total = manager.getTotalCharacters();
+
         countLabel.setText(
                 characters.size() == total
                         ? total + " karakter"
                         : characters.size() + " dari " + total + " karakter");
+
         setSummaryText(total, "Siap");
     }
 
     private Label createEmptyLabel(String text) {
         Label empty = new Label(text);
+
         empty.setStyle(
                 "-fx-text-fill: #636e72;"
                         + "-fx-font-style: italic;"
                         + "-fx-padding: 12 4;");
+
         return empty;
     }
 
     private void setSummaryText(int total, String stateText) {
-        double average = manager == null ? 0.0 : manager.getAverageLevel();
+        double average = manager == null
+                ? 0.0
+                : manager.getAverageLevel();
+
         String formatted = String.format(Locale.US, "%.1f", average);
+
         statusLabel.setText(
                 "Total: " + total
                         + " karakter | Rata-rata Lv: "
@@ -266,25 +310,51 @@ public class CharacterController {
                         + " | Lv." + character.getLevel()
                         + " | HP:" + character.getHitPoints()
                         + " | ATK:" + character.getAttackPower());
-        card.setMaxWidth(Double.MAX_VALUE);
-        card.setStyle("-fx-background-color: #dfe6e9; -fx-background-radius: 6; -fx-padding: 8 12;");
 
+        card.setMaxWidth(Double.MAX_VALUE);
+
+        card.setStyle(
+                "-fx-background-color: #dfe6e9;"
+                        + "-fx-background-radius: 6;"
+                        + "-fx-padding: 8 12;");
+
+        // Event: Mouse masuk ke kartu (Hover)
         card.setOnMouseEntered(event -> {
             if (card != selectedCard) {
-                card.setStyle("-fx-background-color: #b2bec3; -fx-background-radius: 6; -fx-padding: 8 12;");
+                card.setStyle(
+                        "-fx-background-color: #b2bec3;"
+                                + "-fx-background-radius: 6;"
+                                + "-fx-padding: 8 12;");
             }
         });
+
+        // Event: Mouse keluar dari kartu
         card.setOnMouseExited(event -> {
             if (card != selectedCard) {
-                card.setStyle("-fx-background-color: #dfe6e9; -fx-background-radius: 6; -fx-padding: 8 12;");
+                card.setStyle(
+                        "-fx-background-color: #dfe6e9;"
+                                + "-fx-background-radius: 6;"
+                                + "-fx-padding: 8 12;");
             }
         });
+
+        // Event: Klik satu kali atau dua kali
         card.setOnMouseClicked(event -> {
-            selectCard(card, character);
+
             if (event.getClickCount() == 2) {
+
+                // Double-click: masukkan nama ke kolom input
                 nameField.setText(character.getName());
+
                 nameField.requestFocus();
-                nameField.positionCaret(nameField.getText().length());
+
+                nameField.positionCaret(
+                        nameField.getText().length());
+
+            } else if (event.getClickCount() == 1) {
+
+                // Single-click: pilih kartu
+                selectCard(card, character);
             }
         });
 
@@ -292,22 +362,41 @@ public class CharacterController {
     }
 
     private void selectCard(Label card, Character character) {
+
         if (selectedCard == card) {
-            card.setStyle("-fx-background-color: #dfe6e9; -fx-background-radius: 6; -fx-padding: 8 12;");
+
+            card.setStyle(
+                    "-fx-background-color: #dfe6e9;"
+                            + "-fx-background-radius: 6;"
+                            + "-fx-padding: 8 12;");
+
             selectedCard = null;
             selectedCharacter = null;
+
             deleteButton.setDisable(true);
+
             setSummaryText(manager.getTotalCharacters(), "Siap");
             return;
         }
 
         if (selectedCard != null) {
-            selectedCard.setStyle("-fx-background-color: #dfe6e9; -fx-background-radius: 6; -fx-padding: 8 12;");
+            selectedCard.setStyle(
+                    "-fx-background-color: #dfe6e9;"
+                            + "-fx-background-radius: 6;"
+                            + "-fx-padding: 8 12;");
         }
+
         selectedCard = card;
         selectedCharacter = character;
-        card.setStyle("-fx-background-color: #6c5ce7; -fx-text-fill: white; -fx-background-radius: 6; -fx-padding: 8 12;");
+
+        card.setStyle(
+                "-fx-background-color: #6c5ce7;"
+                        + "-fx-text-fill: white;"
+                        + "-fx-background-radius: 6;"
+                        + "-fx-padding: 8 12;");
+
         deleteButton.setDisable(false);
+
         statusLabel.setText(
                 "Terpilih: " + character.getName()
                         + " | Role: " + character.getType()
@@ -318,21 +407,28 @@ public class CharacterController {
 
     private void resetForm() {
         nameField.clear();
+
         typeCombo.getSelectionModel().selectFirst();
+
         if (levelSpinner.getValueFactory() != null) {
             levelSpinner.getValueFactory().setValue(1);
         }
+
         if (levelSpinner.getEditor() != null) {
             levelSpinner.getEditor().setText("1");
         }
+
         clearMessage();
     }
 
     private void showError(String text, Control source) {
         messageLabel.setText(text);
         messageLabel.setStyle("-fx-text-fill: #d63031;");
+
         if (source != null) {
-            source.setStyle("-fx-border-color: #d63031; -fx-border-width: 2;");
+            source.setStyle(
+                    "-fx-border-color: #d63031;"
+                            + "-fx-border-width: 2;");
         }
     }
 
@@ -344,6 +440,7 @@ public class CharacterController {
     private void clearMessage() {
         messageLabel.setText(" ");
         messageLabel.setStyle("");
+
         nameField.setStyle("");
         typeCombo.setStyle("");
         levelSpinner.setStyle("");

@@ -82,3 +82,8 @@ Catatan: ChangeListener merupakan listener perubahan properti, bukan EventHandle
 Dokumentasi analisis GUI dan MVC Bagian D dapat dibaca melalui Google Docs berikut:
 
 **Link Google Docs:** [https://docs.google.com/document/d/1_8fP0wAfL1Yrw9_Sm_CfI1Po5AcPcyC3s3h2eU787XQ/edit?usp=sharing]
+
+## F Fitur buatan sendiri
+### Double-Click Character Card
+
+Menambahkan fitur double-click pada kartu karakter untuk menyalin nama karakter yang dipilih ke kolom input nama secara otomatis, sehingga pengguna dapat mengedit atau menggunakan kembali nama karakter dengan lebih mudah.
