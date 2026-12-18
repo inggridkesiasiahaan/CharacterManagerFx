@@ -11,10 +11,10 @@ Aplikasi manajemen karakter berbasis JavaFX dengan pemisahan arsitektur **MVC (M
 
 | Skenario Uji | Ekspektasi / Pesan | Lapisan Penangkap | Hasil nyata |
 | :--- | :--- | :--- | :--- |
-| Nama `"Gandalf"`, level diketik `"0"` | `"Level harus 1-99"` | Model (`IllegalArgumentException`) | *(isi hasil percobaanmu)* |
-| Nama `"Gandalf"`, role `MAGE`, level `10` | `"Tersimpan: Gandalf"`, kartu muncul, penghitung jadi `4 karakter`, rata-rata level terbarui | Lolos semua lapisan (View/Controller -> Model -> View) | *(isi hasil percobaanmu)* |
-| Nama dikosongkan (`""`), level `1` | `"Nama wajib diisi"` | View / Controller (`validateName`) | *(isi hasil percobaanmu)* |
-| Nama `"Gandalf2"`, role `MAGE`, level `65` | `"Role MAGE maksimal level 60"` | Model (`IllegalArgumentException`) | *(isi hasil percobaanmu)* |
+| Nama `"Gandalf"`, level diketik `"0"` | `"Level harus 1-99"` | Model (`IllegalArgumentException`) | 
+| Nama `"Gandalf"`, role `MAGE`, level `10` | `"Tersimpan: Gandalf"`, kartu muncul, penghitung jadi `4 karakter`, rata-rata level terbarui | Lolos semua lapisan (View/Controller -> Model -> View) 
+| Nama dikosongkan (`""`), level `1` | `"Nama wajib diisi"` | View / Controller (`validateName`) | 
+| Nama `"Gandalf2"`, role `MAGE`, level `65` | `"Role MAGE maksimal level 60"` | Model (`IllegalArgumentException`) |
 
 ## Mini-Challenge
 
