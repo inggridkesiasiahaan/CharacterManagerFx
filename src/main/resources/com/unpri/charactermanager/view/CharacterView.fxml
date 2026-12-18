@@ -84,16 +84,25 @@
     </left>
 
     <center>
-        <ScrollPane fitToWidth="true">
-            <content>
-                <VBox fx:id="cardsBox" spacing="8.0">
-                    <padding>
-                        <Insets bottom="8.0" left="8.0"
-                                right="8.0" top="8.0"/>
-                    </padding>
-                </VBox>
-            </content>
-        </ScrollPane>
+    <VBox spacing="8.0">
+        <padding>
+            <Insets top="8.0" right="8.0" bottom="8.0" left="8.0"/>
+        </padding>
+        <children>
+            <Label text="Daftar Karakter"
+                   style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+            <ScrollPane fitToWidth="true">
+                <content>
+                    <VBox fx:id="cardsBox" spacing="8.0">
+                        <padding>
+                            <Insets bottom="8.0" left="8.0"
+                                    right="8.0" top="8.0"/>
+                        </padding>
+                    </VBox>
+                </content>
+            </ScrollPane>
+        </children>
+    </VBox>
     </center>
 
     <bottom>
