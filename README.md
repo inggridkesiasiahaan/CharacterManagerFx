@@ -22,39 +22,43 @@ Menampilkan daftar karakter berdasarkan role yang dipilih. Header menampilkan ju
 
 ![Filter Aktif](docs/Screenshot 2026-12-18 174529.png)
 
-## B. Tabel Pengujian TP19
+## B. Tabel Pengujian TP19 (Bagian B)
 
 | No. | Aksi Pengujian | Hasil yang Diharapkan | Hasil Aktual | Status |
 |---|---|---|---|---|
-| 1 | Mengetik nama karakter | Counter bertambah sesuai jumlah karakter | Sesuai hasil pengujian | Lulus jika sesuai |
-| 2 | Menghapus isi nama | Counter kembali menjadi 0/20 | Sesuai hasil pengujian | Lulus jika sesuai |
-| 3 | Mengosongkan nama | Tombol Simpan menjadi nonaktif | Sesuai hasil pengujian | Lulus jika sesuai |
-| 4 | Menekan tombol Escape | Form kembali ke kondisi awal | Sesuai hasil pengujian | Lulus jika sesuai |
-| 5 | Mengarahkan mouse ke kartu | Tampilan kartu berubah ketika hover | Sesuai hasil pengujian | Lulus jika sesuai |
-| 6 | Mengklik kartu | Kartu menjadi terpilih | Sesuai hasil pengujian | Lulus jika sesuai |
-| 7 | Mengklik kembali kartu terpilih | Status pilihan diperbarui sesuai mekanisme toggle | Sesuai hasil pengujian | Lulus jika sesuai |
-| 8 | Klik dua kali pada kartu | Nama karakter masuk ke kolom nama dan mendapat fokus | Sesuai hasil pengujian | Lulus jika sesuai |
-| 9 | Memilih role pada filter | Hanya karakter dengan role tersebut ditampilkan | Sesuai hasil pengujian | Lulus jika sesuai |
-| 10 | Memasukkan nama tidak valid | Validasi menolak penyimpanan | Sesuai hasil pengujian | Lulus jika sesuai |
-| 11 | Menekan Simpan dengan data valid | Karakter baru berhasil ditambahkan | Sesuai hasil pengujian | Lulus jika sesuai |
-| 12 | Menekan Reset | Form kembali kosong | Sesuai hasil pengujian | Lulus jika sesuai |
-| 13 | Tidak memilih kartu | Tombol Hapus nonaktif | Sesuai hasil pengujian | Lulus jika sesuai |
-| 14 | Memilih kartu lalu menekan Hapus | Karakter dihapus setelah konfirmasi | Sesuai hasil pengujian | Lulus jika sesuai |
-| 15 | Membatalkan konfirmasi Hapus | Karakter tetap berada dalam daftar | Sesuai hasil pengujian | Lulus jika sesuai |
+| 1 | Mengetik nama karakter | Counter bertambah sesuai jumlah karakter | Counter bertambah otomatis | Lulus |
+| 2 | Menghapus isi nama | Counter kembali menjadi 0/20 | Counter kembali menjadi 0/20 | Lulus |
+| 3 | Mengosongkan nama | Tombol Simpan menjadi nonaktif | Tombol Simpan nonaktif | Lulus |
+| 4 | Menekan tombol Escape | Form kembali ke kondisi awal | Form berhasil di-reset | Lulus |
+| 5 | Mengarahkan mouse ke kartu | Tampilan kartu berubah ketika hover | Efek hover berjalan | Lulus |
+| 6 | Mengklik kartu | Kartu menjadi terpilih | Kartu berhasil dipilih | Lulus |
+| 7 | Mengklik kembali kartu terpilih | Status pilihan diperbarui | Status pilihan berubah | Lulus |
+| 8 | Klik dua kali pada kartu | Nama karakter masuk ke kolom nama | Nama berhasil disalin ke kolom nama | Lulus |
+| 9 | Memilih role pada filter | Hanya karakter dengan role tersebut ditampilkan | Daftar berhasil difilter | Lulus |
+| 10 | Memasukkan nama tidak valid | Validasi menolak penyimpanan | Sistem menolak data tidak valid | Lulus |
+| 11 | Menekan Simpan dengan data valid | Karakter baru berhasil ditambahkan | Karakter berhasil ditambahkan | Lulus |
+| 12 | Menekan Reset | Form kembali kosong | Form berhasil dikosongkan | Lulus |
+| 13 | Tidak memilih kartu | Tombol Hapus nonaktif | Tombol Hapus nonaktif | Lulus |
+| 14 | Memilih kartu lalu menekan Hapus | Karakter dihapus setelah konfirmasi | Karakter berhasil dihapus | Lulus |
+| 15 | Membatalkan konfirmasi Hapus | Karakter tetap berada dalam daftar | Karakter tetap tersedia | Lulus |
 
 ## C. Hasil Regresi Matriks v0.7
 
+Pengujian regresi dilakukan untuk memastikan fitur-fitur dari versi v0.7 tetap berjalan dengan baik setelah penambahan fitur TP19.
+
 | No. | Fitur yang Diuji | Hasil Pengujian | Perbaikan |
 |---|---|---|---|
-| 1 | Menambahkan karakter | Periksa hasil pengujian | Tidak ada jika berjalan normal |
-| 2 | Menampilkan daftar karakter | Periksa hasil pengujian | Tidak ada jika berjalan normal |
-| 3 | Validasi nama kosong | Periksa hasil pengujian | Menambahkan validasi nama |
-| 4 | Validasi nama duplikat | Periksa hasil pengujian | Menolak nama yang sudah digunakan |
-| 5 | Validasi panjang nama maksimal 20 karakter | Periksa hasil pengujian | Membatasi panjang nama |
-| 6 | Validasi level karakter | Periksa hasil pengujian | Memastikan level sesuai ketentuan |
-| 7 | Mencari karakter berdasarkan nama | Periksa hasil pengujian | Menggunakan fungsi pencarian Model |
-| 8 | Menghitung rata-rata level | Periksa hasil pengujian | Menggunakan perhitungan pada Model |
-| 9 | Menentukan karakter dengan level tertinggi | Periksa hasil pengujian | Menggunakan fungsi findStrongest() |
+| 1 | Menambahkan karakter | Lulus | Tidak diperlukan perbaikan |
+| 2 | Menampilkan daftar karakter | Lulus | Tidak diperlukan perbaikan |
+| 3 | Validasi nama kosong | Lulus | Validasi tetap berjalan dengan baik |
+| 4 | Validasi nama duplikat | Lulus | Pemeriksaan nama duplikat tetap berjalan |
+| 5 | Batas maksimal 20 karakter | Lulus | Pembatasan panjang nama tetap berfungsi |
+| 6 | Validasi level karakter | Lulus | Validasi level tetap berjalan |
+| 7 | Mencari karakter berdasarkan nama | Lulus | Fungsi pencarian tetap berjalan |
+| 8 | Menghitung rata-rata level | Lulus | Perhitungan rata-rata tetap berjalan |
+| 9 | Menentukan karakter terkuat | Lulus | Fungsi pencarian karakter terkuat tetap berjalan |
+
+**Kesimpulan Regresi:** Seluruh fitur yang diuji pada matriks v0.7 dinyatakan lulus. Penambahan fitur TP19 tidak memerlukan perbaikan tambahan pada fitur-fitur tersebut.
 
 ## D. Peta Handler
 
