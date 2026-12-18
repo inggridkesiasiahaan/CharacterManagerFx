@@ -87,3 +87,216 @@ Dokumentasi analisis GUI dan MVC Bagian D dapat dibaca melalui Google Docs berik
 ### Double-Click Character Card
 
 Menambahkan fitur double-click pada kartu karakter untuk menyalin nama karakter yang dipilih ke kolom input nama secara otomatis, sehingga pengguna dapat mengedit atau menggunakan kembali nama karakter dengan lebih mudah.
+
+## Penjelasan Commit Convensional
+## TP19 – Pengujian GUI dan Interaksi
+
+### Fitur yang Dikembangkan
+1. Counter jumlah karakter pada kolom nama.
+2. Validasi batas maksimal 20 karakter.
+3. Hover pada kartu karakter.
+4. Pemilihan kartu menggunakan single-click.
+5. Filter karakter berdasarkan role.
+6. Double-click untuk memasukkan nama karakter ke kolom input.
+7. Penghapusan karakter melalui tombol Delete dengan konfirmasi.
+
+### Pengujian
+| No. | Aksi | Hasil yang Diharapkan | Hasil Aktual | Konsep Event |
+|---|---|---|---|---|
+| 1 | Mengetik nama | Counter bertambah | Sesuai | Property Listener |
+| 2 | Mengosongkan nama | Save nonaktif | Sesuai | Property Listener |
+| 3 | Mengetik lebih dari 20 karakter | Save nonaktif | Sesuai | Property Listener |
+| 4 | Mengarahkan mouse ke kartu | Kartu berubah warna | Sesuai | Mouse Entered |
+| 5 | Mengeluarkan mouse dari kartu | Warna kembali normal | Sesuai | Mouse Exited |
+| 6 | Klik satu kali kartu | Kartu terpilih | Sesuai | Mouse Clicked |
+| 7 | Klik kartu terpilih lagi | Seleksi dibatalkan | Sesuai | Mouse Clicked |
+| 8 | Memilih kartu lain | Seleksi berpindah | Sesuai | Mouse Clicked |
+| 9 | Memilih role pada filter | Daftar menyesuaikan role | Sesuai | Action Event |
+| 10 | Memilih SEMUA | Semua karakter tampil | Sesuai | Action Event |
+| 11 | Double-click kartu | Nama masuk ke kolom input | Sesuai | Mouse Clicked |
+| 12 | Menekan Escape | Form direset | Sesuai | Key Event |
+| 13 | Klik Delete | Dialog konfirmasi muncul | Sesuai | Action Event |
+| 14 | Membatalkan konfirmasi hapus | Karakter tetap ada | Sesuai | Action Event |
+| 15 | Mengonfirmasi penghapusan | Karakter terhapus | Sesuai | Action Event |
+
+### Fitur Buatan Sendiri
+Pengujian GUI dan Interaksi
+
+Fitur yang Dikembangkan
+
+Counter jumlah karakter pada kolom nama.
+
+Validasi batas maksimal 20 karakter.
+
+Hover pada kartu karakter.
+
+Pemilihan kartu menggunakan single-click.
+
+Filter karakter berdasarkan role.
+
+Double-click untuk memasukkan nama karakter ke kolom input.
+
+Penghapusan karakter melalui tombol Delete dengan konfirmasi.
+
+Pengujian
+
+No.
+
+Aksi
+
+Hasil yang Diharapkan
+
+Hasil Aktual
+
+Konsep Event
+
+1
+
+Mengetik nama
+
+Counter bertambah
+
+Sesuai
+
+Property Listener
+
+2
+
+Mengosongkan nama
+
+Save nonaktif
+
+Sesuai
+
+Property Listener
+
+3
+
+Mengetik lebih dari 20 karakter
+
+Save nonaktif
+
+Sesuai
+
+Property Listener
+
+4
+
+Mengarahkan mouse ke kartu
+
+Kartu berubah warna
+
+Sesuai
+
+Mouse Entered
+
+5
+
+Mengeluarkan mouse dari kartu
+
+Warna kembali normal
+
+Sesuai
+
+Mouse Exited
+
+6
+
+Klik satu kali kartu
+
+Kartu terpilih
+
+Sesuai
+
+Mouse Clicked
+
+7
+
+Klik kartu terpilih lagi
+
+Seleksi dibatalkan
+
+Sesuai
+
+Mouse Clicked
+
+8
+
+Memilih kartu lain
+
+Seleksi berpindah
+
+Sesuai
+
+Mouse Clicked
+
+9
+
+Memilih role pada filter
+
+Daftar menyesuaikan role
+
+Sesuai
+
+Action Event
+
+10
+
+Memilih SEMUA
+
+Semua karakter tampil
+
+Sesuai
+
+Action Event
+
+11
+
+Double-click kartu
+
+Nama masuk ke kolom input
+
+Sesuai
+
+Mouse Clicked
+
+12
+
+Menekan Escape
+
+Form direset
+
+Sesuai
+
+Key Event
+
+13
+
+Klik Delete
+
+Dialog konfirmasi muncul
+
+Sesuai
+
+Action Event
+
+14
+
+Membatalkan konfirmasi hapus
+
+Karakter tetap ada
+
+Sesuai
+
+Action Event
+
+15
+
+Mengonfirmasi penghapusan
+
+Karakter terhapus
+
+Sesuai
+
+Action Event
+
