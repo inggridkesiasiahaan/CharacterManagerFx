@@ -373,10 +373,16 @@ card.setOnMouseExited(event -> {
 
         if (selectedCard == card) {
 
-            card.setStyle(
-                    "-fx-background-color: #dfe6e9;"
-                            + "-fx-background-radius: 6;"
-                            + "-fx-padding: 8 12;");
+           card.setStyle(
+        "-fx-background-color: #6c5ce7;"
+                + "-fx-text-fill: white;"
+                + "-fx-font-weight: bold;"
+                + "-fx-border-color: #4834d4;"
+                + "-fx-border-width: 2;"
+                + "-fx-border-radius: 6;"
+                + "-fx-background-radius: 6;"
+                + "-fx-padding: 8 12;"
+                + "-fx-cursor: hand;");
 
             selectedCard = null;
             selectedCharacter = null;
