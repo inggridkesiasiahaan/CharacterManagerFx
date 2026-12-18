@@ -11,64 +11,102 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="440.0" prefWidth="760.0"
+<BorderPane prefHeight="460.0" prefWidth="860.0"
             xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.unpri.charactermanager.view.CharacterController">
+
     <top>
-        <HBox alignment="CENTER_LEFT" spacing="12.0" BorderPane.alignment="CENTER">
+        <HBox alignment="CENTER_LEFT" spacing="12.0">
             <padding>
-                <Insets bottom="8.0" left="16.0" right="16.0" top="16.0" />
+                <Insets bottom="8.0" left="16.0" right="16.0" top="16.0"/>
             </padding>
             <children>
-                <Label style="-fx-font-size: 22; -fx-font-weight: bold;" text="Character Manager" />
-                <Region HBox.hgrow="ALWAYS" />
-                <Label fx:id="countLabel" text=" " />
+                <Label style="-fx-font-size: 22; -fx-font-weight: bold;"
+                       text="Character Manager"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="Filter role:"/>
+                <ComboBox fx:id="filterCombo"
+                          onAction="#handleFilter"/>
+                <Label fx:id="countLabel" text=" "/>
             </children>
         </HBox>
     </top>
+
     <left>
-        <VBox prefWidth="250.0" spacing="6.0" BorderPane.alignment="CENTER">
+        <VBox prefWidth="250.0" spacing="6.0">
             <padding>
-                <Insets bottom="8.0" left="16.0" right="16.0" top="8.0" />
+                <Insets bottom="8.0" left="16.0" right="16.0" top="8.0"/>
             </padding>
             <children>
-                <Label style="-fx-font-size: 16; -fx-font-weight: bold;" text="Tambah Karakter" />
-                <Label text="Nama:" />
-                <TextField fx:id="nameField" onAction="#handleSave" />
-                <Label text="Role:" />
-                <ComboBox fx:id="typeCombo" maxWidth="Infinity" />
-                <Label text="Level:" />
-                <Spinner fx:id="levelSpinner" editable="true" maxWidth="Infinity" />
-                <Label fx:id="messageLabel" text=" " />
-                <HBox spacing="8.0">
+                <Label style="-fx-font-size: 16; -fx-font-weight: bold;"
+                       text="Tambah Karakter"/>
+
+                <HBox alignment="CENTER_LEFT">
                     <children>
-                        <Button HBox.hgrow="ALWAYS" maxWidth="Infinity" onAction="#handleSave" text="Simpan" />
-                        <Button fx:id="resetButton" HBox.hgrow="ALWAYS" maxWidth="Infinity" onAction="#handleReset" text="Reset" />
+                        <Label text="Nama:"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="nameCounter" text="0/20"/>
                     </children>
                 </HBox>
+
+                <TextField fx:id="nameField"
+                           onAction="#handleSave"
+                           onKeyPressed="#handleNameKey"/>
+
+                <Label text="Role:"/>
+                <ComboBox fx:id="typeCombo" maxWidth="Infinity"/>
+
+                <Label text="Level:"/>
+                <Spinner fx:id="levelSpinner"
+                         editable="true"
+                         maxWidth="Infinity"/>
+
+                <Label fx:id="messageLabel" text=" "/>
+
+                <Button fx:id="saveButton"
+                        maxWidth="Infinity"
+                        onAction="#handleSave"
+                        text="Simpan"/>
+
+                <Button fx:id="resetButton"
+                        maxWidth="Infinity"
+                        onAction="#handleReset"
+                        text="Reset"/>
+
+                <Button fx:id="deleteButton"
+                        maxWidth="Infinity"
+                        onAction="#handleDelete"
+                        text="Hapus"
+                        disable="true"/>
             </children>
         </VBox>
     </left>
+
     <center>
-        <ScrollPane fitToWidth="true" BorderPane.alignment="CENTER">
+        <ScrollPane fitToWidth="true">
             <content>
                 <VBox fx:id="cardsBox" spacing="8.0">
                     <padding>
-                        <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
+                        <Insets bottom="8.0" left="8.0"
+                                right="8.0" top="8.0"/>
                     </padding>
                 </VBox>
             </content>
         </ScrollPane>
     </center>
+
     <bottom>
-        <HBox alignment="CENTER_LEFT" style="-fx-background-color: #dfe6e9;" BorderPane.alignment="CENTER">
+        <HBox alignment="CENTER_LEFT"
+              style="-fx-background-color: #dfe6e9;">
             <padding>
-                <Insets bottom="6.0" left="16.0" right="16.0" top="6.0" />
+                <Insets bottom="6.0" left="16.0"
+                        right="16.0" top="6.0"/>
             </padding>
             <children>
-                <Label fx:id="statusLabel" text=" " />
+                <Label fx:id="statusLabel" text=" "/>
             </children>
         </HBox>
     </bottom>
+
 </BorderPane>

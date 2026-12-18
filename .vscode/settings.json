@@ -8,11 +8,7 @@
     }
   ],
   "java.configuration.updateBuildConfiguration": "automatic",
-  "java.project.sourcePaths": [
-    "src/main/java",
-    "src/test/java"
-  ],
-  "java.project.outputPath": "target/classes",
+  "java.import.maven.enabled": true,
   "terminal.integrated.env.windows": {
     "JAVA_HOME": "C:\\Users\\ASUS\\.jdk\\jdk-25.0.2",
     "PATH": "C:\\Users\\ASUS\\.jdk\\jdk-25.0.2\\bin;${env:PATH}"
