@@ -358,22 +358,19 @@ card.setOnMouseExited(event -> {
         // Event: Klik satu kali atau dua kali
         card.setOnMouseClicked(event -> {
 
-            if (event.getClickCount() == 2) {
+    if (event.getClickCount() == 2) {
 
-                // Double-click: masukkan nama ke kolom input
-                nameField.setText(character.getName());
+        nameField.setText(character.getName());
+        nameField.requestFocus();
+        nameField.positionCaret(nameField.getText().length());
 
-                nameField.requestFocus();
+        event.consume();
 
-                nameField.positionCaret(
-                        nameField.getText().length());
+    } else if (event.getClickCount() == 1) {
 
-            } else if (event.getClickCount() == 1) {
-
-                // Single-click: pilih kartu
-                selectCard(card, character);
-            }
-        });
+        selectCard(card, character);
+    }
+});
 
         return card;
     }
