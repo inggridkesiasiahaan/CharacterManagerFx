@@ -138,165 +138,25 @@ Double-click untuk memasukkan nama karakter ke kolom input.
 
 Penghapusan karakter melalui tombol Delete dengan konfirmasi.
 
-Pengujian
+## Tabel Pengujian TP19
+
+| No. | Aksi Pengujian | Hasil yang Diharapkan | Hasil Aktual | Konsep Event yang Diuji |
+|:---:|---|---|---|---|
+| 1 | Mengetik nama karakter | Counter bertambah sesuai jumlah karakter | Sesuai | Property Listener |
+| 2 | Mengosongkan kolom nama | Tombol Save menjadi nonaktif | Sesuai | Property Listener |
+| 3 | Mengetik nama lebih dari 20 karakter | Tombol Save menjadi nonaktif | Sesuai | Property Listener |
+| 4 | Mengarahkan kursor ke kartu karakter | Warna kartu berubah menjadi ungu muda | Sesuai | Mouse Entered |
+| 5 | Mengeluarkan kursor dari kartu | Warna kartu kembali normal | Sesuai | Mouse Exited |
+| 6 | Klik satu kali pada kartu | Kartu berubah menjadi warna ungu tua | Sesuai | Mouse Clicked |
+| 7 | Klik kembali kartu yang terpilih | Seleksi kartu dibatalkan | Sesuai | Mouse Clicked |
+| 8 | Memilih kartu karakter lain | Seleksi berpindah ke kartu yang dipilih | Sesuai | Mouse Clicked |
+| 9 | Memilih salah satu role pada filter | Hanya karakter dengan role tersebut ditampilkan | Sesuai | Action Event |
+| 10 | Memilih filter SEMUA | Semua karakter ditampilkan kembali | Sesuai | Action Event |
+| 11 | Double-click pada kartu karakter | Nama karakter masuk ke kolom input | Sesuai | Mouse Clicked |
+| 12 | Menekan tombol Escape | Form direset dan fokus kembali ke kolom nama | Sesuai | Key Event |
+| 13 | Menekan tombol Delete | Dialog konfirmasi penghapusan muncul | Sesuai | Action Event |
+| 14 | Memilih Cancel pada dialog hapus | Karakter tidak jadi dihapus | Sesuai | Action Event |
+| 15 | Memilih OK pada dialog hapus | Karakter berhasil dihapus dari daftar | Sesuai | Action Event |
 
-No.
 
-Aksi
-
-Hasil yang Diharapkan
-
-Hasil Aktual
-
-Konsep Event
-
-1
-
-Mengetik nama
-
-Counter bertambah
-
-Sesuai
-
-Property Listener
-
-2
-
-Mengosongkan nama
-
-Save nonaktif
-
-Sesuai
-
-Property Listener
-
-3
-
-Mengetik lebih dari 20 karakter
-
-Save nonaktif
-
-Sesuai
-
-Property Listener
-
-4
-
-Mengarahkan mouse ke kartu
-
-Kartu berubah warna
-
-Sesuai
-
-Mouse Entered
-
-5
-
-Mengeluarkan mouse dari kartu
-
-Warna kembali normal
-
-Sesuai
-
-Mouse Exited
-
-6
-
-Klik satu kali kartu
-
-Kartu terpilih
-
-Sesuai
-
-Mouse Clicked
-
-7
-
-Klik kartu terpilih lagi
-
-Seleksi dibatalkan
-
-Sesuai
-
-Mouse Clicked
-
-8
-
-Memilih kartu lain
-
-Seleksi berpindah
-
-Sesuai
-
-Mouse Clicked
-
-9
-
-Memilih role pada filter
-
-Daftar menyesuaikan role
-
-Sesuai
-
-Action Event
-
-10
-
-Memilih SEMUA
-
-Semua karakter tampil
-
-Sesuai
-
-Action Event
-
-11
-
-Double-click kartu
-
-Nama masuk ke kolom input
-
-Sesuai
-
-Mouse Clicked
-
-12
-
-Menekan Escape
-
-Form direset
-
-Sesuai
-
-Key Event
-
-13
-
-Klik Delete
-
-Dialog konfirmasi muncul
-
-Sesuai
-
-Action Event
-
-14
-
-Membatalkan konfirmasi hapus
-
-Karakter tetap ada
-
-Sesuai
-
-Action Event
-
-15
-
-Mengonfirmasi penghapusan
-
-Karakter terhapus
-
-Sesuai
-
-Action Event
 
